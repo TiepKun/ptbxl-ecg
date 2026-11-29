@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Arial, Helvetica, sans-serif"><rect width="1280" height="720" fill="#ffffff"/><text x="54" y="56" font-size="30" font-weight="bold" text-anchor="start" fill="#111827">CNN + Attention: mỗi token nhìn được mọi token</text>
+<text x="54" y="88" font-size="18" font-weight="normal" text-anchor="start" fill="#4b5563">conv_stem nén 1000 mẫu thành 250 token, rồi Transformer cho các token trao đổi thông tin trực tiếp.</text>
+<rect x="54" y="118" width="360" height="56" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="234.0" y="140.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">Đầu vào ECG</text>
+<text x="234.0" y="164.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">12 × 1000</text>
+<line x1="234.0" y1="175" x2="234.0" y2="177" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,191.0 226.8,176.6 241.2,176.6" fill="#111827"/>
+<rect x="54" y="192" width="360" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="234.0" y="208.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">conv_stem</text>
+<text x="234.0" y="230.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">Conv k7 s2 → Conv k5 s2 (BN, ReLU)</text>
+<text x="234.0" y="252.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">→ 250 token × 128 chiều</text>
+<line x1="234.0" y1="257" x2="234.0" y2="259" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,273.0 226.8,258.6 241.2,258.6" fill="#111827"/>
+<rect x="54" y="274" width="360" height="56" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="234.0" y="296.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">+ Positional embedding</text>
+<text x="234.0" y="320.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">học được, cho token biết vị trí</text>
+<line x1="234.0" y1="331" x2="234.0" y2="337" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,351.0 226.8,336.6 241.2,336.6" fill="#111827"/>
+<rect x="54" y="352" width="360" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="234.0" y="374.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">Transformer encoder × 2 lớp</text>
+<text x="234.0" y="398.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">4 đầu, pre-norm, FFN 128→512→128</text>
+<line x1="234.0" y1="409" x2="234.0" y2="415" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,429.0 226.8,414.6 241.2,414.6" fill="#111827"/>
+<rect x="54" y="430" width="360" height="56" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="234.0" y="464.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">LayerNorm cuối</text>
+<line x1="234.0" y1="487" x2="234.0" y2="493" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,507.0 226.8,492.6 241.2,492.6" fill="#111827"/>
+<rect x="54" y="508" width="360" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="234.0" y="530.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">PoolHead</text>
+<text x="234.0" y="554.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">mean ‖ max → Linear</text>
+<line x1="234.0" y1="565" x2="234.0" y2="571" stroke="#111827" stroke-width="2.5"/>
+<polygon points="234.0,585.0 226.8,570.6 241.2,570.6" fill="#111827"/>
+<rect x="54" y="586" width="360" height="56" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+<text x="234.0" y="608.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#111827">5 xác suất</text>
+<text x="234.0" y="632.0" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#4b5563">NORM · MI · STTC · CD · HYP</text>
+<path d="M414,380.0 L470,380.0" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="470" y="104" width="320" height="478" rx="14" fill="#faf5ff" stroke="#6d28d9" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="630.0" y="132" font-size="19" font-weight="bold" text-anchor="middle" fill="#6d28d9">Bên trong một lớp (× 2)</text>
+<rect x="500.0" y="170" width="180" height="36" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="590.0" y="194.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">LayerNorm</text>
+<rect x="500.0" y="222" width="180" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="590.0" y="247.5" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">Multi-head attention</text>
+<text x="590.0" y="268.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">4 đầu, d = 128</text>
+<circle cx="590" cy="318" r="15" fill="#fff" stroke="#111827" stroke-width="2"/>
+<text x="590" y="326" font-size="22" font-weight="bold" text-anchor="middle" fill="#111827">+</text>
+<rect x="500.0" y="360" width="180" height="36" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="590.0" y="384.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">LayerNorm</text>
+<rect x="500.0" y="412" width="180" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="590.0" y="437.5" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">FFN</text>
+<text x="590.0" y="458.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">128 → 512 → 128</text>
+<circle cx="590" cy="508" r="15" fill="#fff" stroke="#111827" stroke-width="2"/>
+<text x="590" y="516" font-size="22" font-weight="bold" text-anchor="middle" fill="#111827">+</text>
+<line x1="590" y1="160" x2="590" y2="156" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,170.0 582.8,155.6 597.2,155.6" fill="#111827"/>
+<line x1="590" y1="206" x2="590" y2="208" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,222.0 582.8,207.6 597.2,207.6" fill="#111827"/>
+<line x1="590" y1="282" x2="590" y2="289" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,303.0 582.8,288.6 597.2,288.6" fill="#111827"/>
+<line x1="590" y1="333" x2="590" y2="346" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,360.0 582.8,345.6 597.2,345.6" fill="#111827"/>
+<line x1="590" y1="396" x2="590" y2="398" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,412.0 582.8,397.6 597.2,397.6" fill="#111827"/>
+<line x1="590" y1="472" x2="590" y2="479" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,493.0 582.8,478.6 597.2,478.6" fill="#111827"/>
+<line x1="590" y1="523" x2="590" y2="546" stroke="#111827" stroke-width="2.5"/>
+<polygon points="590.0,560.0 582.8,545.6 597.2,545.6" fill="#111827"/>
+<text x="590" y="576" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">ra lớp sau</text>
+<path d="M590,160 L590,150 L710,150 L710,318 L607,318" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="605.0,318.0 616.2,312.4 616.2,323.6" fill="#c2410c"/>
+<path d="M590,340 L690,340 L690,508 L607,508" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="605.0,508.0 616.2,502.4 616.2,513.6" fill="#c2410c"/>
+<circle cx="590" cy="340" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="1"/>
+<circle cx="590" cy="150" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="1"/>
+<text x="718" y="232" font-size="13" font-weight="bold" text-anchor="start" fill="#c2410c">đường tắt</text>
+<text x="718" y="248" font-size="13" font-weight="normal" text-anchor="start" fill="#c2410c">(residual)</text>
+<text x="830" y="132" font-size="19" font-weight="bold" text-anchor="start" fill="#6d28d9">Self-attention</text>
+
+<text x="830" y="158" font-size="16" fill="#111827">softmax(Q·K<tspan dy="-6" font-size="11">T</tspan><tspan dy="6"> / √d)·V</tspan></text>
+<path d="M862,268 L872,262 L882,268 L892,268 L896,274 L900,224 L904,278 L908,268 L922,268 L934,256 L946,268 L962,268 L962,268 L972,262 L982,268 L992,268 L996,274 L1000,224 L1004,278 L1008,268 L1022,268 L1034,256 L1046,268 L1062,268 L1062,268 L1072,262 L1082,268 L1092,268 L1096,274 L1100,224 L1104,278 L1108,268 L1122,268 L1134,256 L1146,268 L1162,268" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900,218 Q950.0,152 1000,218" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1000,218 Q1050.0,152 1100,218" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900,218 Q1000.0,124 1100,218" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="224" r="5" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<circle cx="1000" cy="224" r="5" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<circle cx="1100" cy="224" r="5" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<text x="830" y="298" font-size="15" font-weight="normal" text-anchor="start" fill="#4b5563">token ở nhịp 1 nối thẳng tới token ở nhịp 3,</text>
+<text x="830" y="317" font-size="15" font-weight="normal" text-anchor="start" fill="#4b5563">không cần đi qua các lớp ở giữa</text>
+<text x="830" y="346" font-size="16" font-weight="bold" text-anchor="start" fill="#111827">Ma trận chú ý 250 × 250 (minh họa)</text>
+<rect x="872" y="362" width="190" height="190" rx="2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<line x1="895.75" y1="362" x2="895.75" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="385.75" x2="1062" y2="385.75" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="919.5" y1="362" x2="919.5" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="409.5" x2="1062" y2="409.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="943.25" y1="362" x2="943.25" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="433.25" x2="1062" y2="433.25" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="967.0" y1="362" x2="967.0" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="457.0" x2="1062" y2="457.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="990.75" y1="362" x2="990.75" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="480.75" x2="1062" y2="480.75" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1014.5" y1="362" x2="1014.5" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="504.5" x2="1062" y2="504.5" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1038.25" y1="362" x2="1038.25" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="872" y1="528.25" x2="1062" y2="528.25" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="869.0" y="359.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="873.75" y="363.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="878.5" y="368.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="883.25" y="373.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="888.0" y="378.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="892.75" y="382.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="897.5" y="387.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="902.25" y="392.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="907.0" y="397.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="911.75" y="401.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="916.5" y="406.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="921.25" y="411.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="926.0" y="416.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="930.75" y="420.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="935.5" y="425.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="940.25" y="430.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="945.0" y="435.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="949.75" y="439.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="954.5" y="444.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="959.25" y="449.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="964.0" y="454.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="968.75" y="458.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="973.5" y="463.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="978.25" y="468.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="983.0" y="473.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="987.75" y="477.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="992.5" y="482.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="997.25" y="487.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1002.0" y="492.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1006.75" y="496.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1011.5" y="501.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1016.25" y="506.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1021.0" y="511.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1025.75" y="515.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1030.5" y="520.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1035.25" y="525.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1040.0" y="530.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1044.75" y="534.75" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1049.5" y="539.5" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1054.25" y="544.25" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1059.0" y="549.0" width="7" height="7" rx="1" fill="#6d28d9" fill-opacity="0.35" stroke="#6d28d9" stroke-width="0"/>
+<rect x="893.3" y="383.3" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="956.0" y="383.3" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1018.7" y="383.3" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="893.3" y="446.0" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="956.0" y="446.0" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1018.7" y="446.0" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="893.3" y="508.70000000000005" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="956.0" y="508.70000000000005" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<rect x="1018.7" y="508.70000000000005" width="22" height="22" rx="3" fill="#6d28d9" fill-opacity="0.9" stroke="#6d28d9" stroke-width="0"/>
+<text x="904.3" y="572" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 1</text>
+<text x="967.0" y="572" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 2</text>
+<text x="1029.7" y="572" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 3</text>
+<text x="858" y="457.0" font-size="14" fill="#4b5563" text-anchor="middle" transform="rotate(-90 858 457.0)">token hỏi (query)</text>
+<text x="967.0" y="592" font-size="14" font-weight="normal" text-anchor="middle" fill="#4b5563">token được nhìn (key)</text>
+<text x="830" y="636" font-size="15" font-weight="normal" text-anchor="start" fill="#4b5563">Cái giá: bộ nhớ tăng theo 250² và cần nhiều dữ liệu hơn CNN.</text>
+<text x="54" y="704" font-size="14" font-weight="normal" text-anchor="start" fill="#6b7280">Nguồn: ptbxl_ecg/models_cnn.py, CNNAttention. 523.269 tham số. Ma trận chú ý chỉ minh họa, không phải kết quả đo.</text></svg>

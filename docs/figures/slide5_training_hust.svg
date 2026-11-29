@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1280 654" width="1280" height="654" font-family="Arial, Helvetica, sans-serif"><text x="54" y="88" font-size="19" font-weight="normal" text-anchor="start" fill="#4b5563">Cả ba mô hình dùng đúng một quy trình huấn luyện, nên khác biệt kết quả (nếu có) đến từ kiến trúc.</text>
+<text x="54" y="126" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Một lượt cập nhật (mỗi batch)</text>
+<rect x="54" y="140" width="150" height="112" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="129.0" y="176.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">1. Lấy batch</text>
+<text x="129.0" y="202.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">chọn ngẫu nhiên,</text>
+<text x="129.0" y="228.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">augment nếu bật</text>
+<line x1="206" y1="196.0" x2="212" y2="196.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="226.0,196.0 211.6,188.8 211.6,203.2" fill="#1f2937"/>
+<rect x="228" y="140" width="150" height="112" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="303.0" y="176.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">2. Forward</text>
+<text x="303.0" y="202.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">tính logit</text>
+<text x="303.0" y="228.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">autocast float16</text>
+<line x1="380" y1="196.0" x2="386" y2="196.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="400.0,196.0 385.6,188.8 385.6,203.2" fill="#1f2937"/>
+<rect x="402" y="140" width="150" height="112" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="477.0" y="176.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">3. Loss</text>
+<text x="477.0" y="202.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">BCEWithLogits</text>
+<text x="477.0" y="228.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">trên logit float32</text>
+<line x1="554" y1="196.0" x2="560" y2="196.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="574.0,196.0 559.6,188.8 559.6,203.2" fill="#1f2937"/>
+<rect x="576" y="140" width="150" height="112" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="651.0" y="176.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">4. Backward</text>
+<text x="651.0" y="202.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">scale loss rồi</text>
+<text x="651.0" y="228.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">lan truyền ngược</text>
+<rect x="54" y="345" width="150" height="112" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="129.0" y="381.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">5. Unscale</text>
+<text x="129.0" y="407.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">gỡ hệ số scale</text>
+<text x="129.0" y="433.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">của AMP</text>
+<line x1="206" y1="401.0" x2="212" y2="401.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="226.0,401.0 211.6,393.8 211.6,408.2" fill="#1f2937"/>
+<rect x="228" y="345" width="150" height="112" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="303.0" y="381.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">6. Clip</text>
+<text x="303.0" y="407.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">chuẩn gradient</text>
+<text x="303.0" y="433.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">tối đa 1,0</text>
+<line x1="380" y1="401.0" x2="386" y2="401.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="400.0,401.0 385.6,393.8 385.6,408.2" fill="#1f2937"/>
+<rect x="402" y="345" width="150" height="112" rx="10" fill="#F3D9D7" stroke="#7A1519" stroke-width="2"/>
+<text x="477.0" y="381.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">7. Step</text>
+<text x="477.0" y="407.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">AdamW cập nhật</text>
+<text x="477.0" y="433.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">trọng số</text>
+<line x1="554" y1="401.0" x2="560" y2="401.0" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="574.0,401.0 559.6,393.8 559.6,408.2" fill="#1f2937"/>
+<rect x="576" y="345" width="150" height="112" rx="10" fill="#F3D9D7" stroke="#7A1519" stroke-width="2"/>
+<text x="651.0" y="381.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">8. Scheduler</text>
+<text x="651.0" y="407.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">OneCycleLR</text>
+<text x="651.0" y="433.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">mỗi bước</text>
+<path d="M651.0,252 L651.0,298.5 L129.0,298.5 L129.0,333" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="129.0,345.0 121.8,330.6 136.2,330.6" fill="#1f2937"/>
+<text x="390.0" y="290.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#C2540A">phải unscale TRƯỚC khi cắt gradient</text>
+<path d="M651.0,457 L651.0,495 L32,495 L32,196.0 L44,196.0" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="54.0,196.0 39.6,188.8 39.6,203.2" fill="#1f2937"/>
+<text x="360" y="487" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">lặp lại cho mọi batch, tối đa 30 epoch</text>
+<rect x="54" y="540" width="226" height="76" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="167.0" y="571.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Loss: BCEWithLogits</text>
+<text x="167.0" y="597.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">5 lớp độc lập (đa nhãn)</text>
+<rect x="295" y="540" width="226" height="76" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="408.0" y="571.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">AdamW, lr 1e-3</text>
+<text x="408.0" y="597.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">decay 0,01 · batch 128</text>
+<rect x="536" y="540" width="226" height="76" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="649.0" y="571.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">AMP float16 + clip</text>
+<text x="649.0" y="597.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">tiết kiệm bộ nhớ GPU</text>
+<rect x="54" y="634" width="708" height="70" rx="12" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="408" y="661" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">Chọn checkpoint theo val macro-AUC, dừng sớm sau 10 epoch không tăng</text>
+<text x="408" y="688" font-size="17" font-weight="normal" text-anchor="middle" fill="#4b5563">Chỉ đánh giá trên test một lần duy nhất, bằng checkpoint tốt nhất</text>
+<text x="800" y="126" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Learning rate: OneCycleLR (lr tối đa 1e-3)</text>
+<path d="M846.0,323.6 L847.2,323.5 L848.4,323.2 L849.7,322.6 L850.9,321.9 L852.1,320.9 L853.3,319.7 L854.5,318.3 L855.7,316.7 L857.0,314.9 L858.2,313.0 L859.4,310.8 L860.6,308.4 L861.8,305.9 L863.0,303.2 L864.3,300.4 L865.5,297.4 L866.7,294.2 L867.9,290.9 L869.1,287.5 L870.3,284.0 L871.6,280.4 L872.8,276.7 L874.0,272.9 L875.2,269.0 L876.4,265.0 L877.7,261.0 L878.9,257.0 L880.1,252.9 L881.3,248.8 L882.5,244.8 L883.7,240.7 L885.0,236.6 L886.2,232.6 L887.4,228.6 L888.6,224.6 L889.8,220.7 L891.0,216.9 L892.3,213.2 L893.5,209.6 L894.7,206.1 L895.9,202.7 L897.1,199.4 L898.3,196.2 L899.6,193.2 L900.8,190.4 L902.0,187.7 L903.2,185.2 L904.4,182.8 L905.7,180.6 L906.9,178.7 L908.1,176.9 L909.3,175.3 L910.5,173.9 L911.7,172.7 L913.0,171.7 L914.2,171.0 L915.4,170.4 L916.6,170.1 L917.8,170.0 L919.0,170.0 L920.3,170.0 L921.5,170.1 L922.7,170.1 L923.9,170.2 L925.1,170.2 L926.3,170.3 L927.6,170.4 L928.8,170.6 L930.0,170.7 L931.2,170.8 L932.4,171.0 L933.7,171.2 L934.9,171.3 L936.1,171.5 L937.3,171.7 L938.5,172.0 L939.7,172.2 L941.0,172.5 L942.2,172.7 L943.4,173.0 L944.6,173.3 L945.8,173.6 L947.0,173.9 L948.3,174.2 L949.5,174.6 L950.7,174.9 L951.9,175.3 L953.1,175.7 L954.3,176.1 L955.6,176.5 L956.8,176.9 L958.0,177.3 L959.2,177.8 L960.4,178.3 L961.7,178.7 L962.9,179.2 L964.1,179.7 L965.3,180.2 L966.5,180.7 L967.7,181.2 L969.0,181.8 L970.2,182.3 L971.4,182.9 L972.6,183.5 L973.8,184.1 L975.0,184.7 L976.3,185.3 L977.5,185.9 L978.7,186.5 L979.9,187.2 L981.1,187.8 L982.3,188.5 L983.6,189.2 L984.8,189.9 L986.0,190.5 L987.2,191.3 L988.4,192.0 L989.7,192.7 L990.9,193.4 L992.1,194.2 L993.3,194.9 L994.5,195.7 L995.7,196.5 L997.0,197.3 L998.2,198.0 L999.4,198.8 L1000.6,199.7 L1001.8,200.5 L1003.0,201.3 L1004.3,202.1 L1005.5,203.0 L1006.7,203.8 L1007.9,204.7 L1009.1,205.6 L1010.3,206.4 L1011.6,207.3 L1012.8,208.2 L1014.0,209.1 L1015.2,210.0 L1016.4,210.9 L1017.7,211.8 L1018.9,212.8 L1020.1,213.7 L1021.3,214.6 L1022.5,215.6 L1023.7,216.5 L1025.0,217.5 L1026.2,218.4 L1027.4,219.4 L1028.6,220.4 L1029.8,221.3 L1031.0,222.3 L1032.3,223.3 L1033.5,224.3 L1034.7,225.3 L1035.9,226.3 L1037.1,227.3 L1038.3,228.3 L1039.6,229.3 L1040.8,230.3 L1042.0,231.3 L1043.2,232.3 L1044.4,233.4 L1045.7,234.4 L1046.9,235.4 L1048.1,236.5 L1049.3,237.5 L1050.5,238.5 L1051.7,239.6 L1053.0,240.6 L1054.2,241.6 L1055.4,242.7 L1056.6,243.7 L1057.8,244.8 L1059.0,245.8 L1060.3,246.9 L1061.5,247.9 L1062.7,249.0 L1063.9,250.0 L1065.1,251.0 L1066.3,252.1 L1067.6,253.1 L1068.8,254.2 L1070.0,255.2 L1071.2,256.3 L1072.4,257.3 L1073.7,258.4 L1074.9,259.4 L1076.1,260.4 L1077.3,261.5 L1078.5,262.5 L1079.7,263.5 L1081.0,264.6 L1082.2,265.6 L1083.4,266.6 L1084.6,267.7 L1085.8,268.7 L1087.0,269.7 L1088.3,270.7 L1089.5,271.7 L1090.7,272.7 L1091.9,273.7 L1093.1,274.7 L1094.3,275.7 L1095.6,276.7 L1096.8,277.7 L1098.0,278.7 L1099.2,279.6 L1100.4,280.6 L1101.7,281.6 L1102.9,282.5 L1104.1,283.5 L1105.3,284.4 L1106.5,285.4 L1107.7,286.3 L1109.0,287.2 L1110.2,288.2 L1111.4,289.1 L1112.6,290.0 L1113.8,290.9 L1115.0,291.8 L1116.3,292.7 L1117.5,293.6 L1118.7,294.4 L1119.9,295.3 L1121.1,296.2 L1122.3,297.0 L1123.6,297.9 L1124.8,298.7 L1126.0,299.5 L1127.2,300.3 L1128.4,301.2 L1129.7,302.0 L1130.9,302.7 L1132.1,303.5 L1133.3,304.3 L1134.5,305.1 L1135.7,305.8 L1137.0,306.6 L1138.2,307.3 L1139.4,308.0 L1140.6,308.7 L1141.8,309.5 L1143.0,310.1 L1144.3,310.8 L1145.5,311.5 L1146.7,312.2 L1147.9,312.8 L1149.1,313.5 L1150.3,314.1 L1151.6,314.7 L1152.8,315.3 L1154.0,315.9 L1155.2,316.5 L1156.4,317.1 L1157.7,317.7 L1158.9,318.2 L1160.1,318.8 L1161.3,319.3 L1162.5,319.8 L1163.7,320.3 L1165.0,320.8 L1166.2,321.3 L1167.4,321.7 L1168.6,322.2 L1169.8,322.7 L1171.0,323.1 L1172.3,323.5 L1173.5,323.9 L1174.7,324.3 L1175.9,324.7 L1177.1,325.1 L1178.3,325.4 L1179.6,325.8 L1180.8,326.1 L1182.0,326.4 L1183.2,326.7 L1184.4,327.0 L1185.7,327.3 L1186.9,327.5 L1188.1,327.8 L1189.3,328.0 L1190.5,328.3 L1191.7,328.5 L1193.0,328.7 L1194.2,328.8 L1195.4,329.0 L1196.6,329.2 L1197.8,329.3 L1199.0,329.4 L1200.3,329.6 L1201.5,329.7 L1202.7,329.8 L1203.9,329.8 L1205.1,329.9 L1206.3,329.9 L1207.6,330.0 L1208.8,330.0 L1210.0,330.0 L1210,330 L846,330 Z" fill="#FBE6E4" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M846.0,323.6 L847.2,323.5 L848.4,323.2 L849.7,322.6 L850.9,321.9 L852.1,320.9 L853.3,319.7 L854.5,318.3 L855.7,316.7 L857.0,314.9 L858.2,313.0 L859.4,310.8 L860.6,308.4 L861.8,305.9 L863.0,303.2 L864.3,300.4 L865.5,297.4 L866.7,294.2 L867.9,290.9 L869.1,287.5 L870.3,284.0 L871.6,280.4 L872.8,276.7 L874.0,272.9 L875.2,269.0 L876.4,265.0 L877.7,261.0 L878.9,257.0 L880.1,252.9 L881.3,248.8 L882.5,244.8 L883.7,240.7 L885.0,236.6 L886.2,232.6 L887.4,228.6 L888.6,224.6 L889.8,220.7 L891.0,216.9 L892.3,213.2 L893.5,209.6 L894.7,206.1 L895.9,202.7 L897.1,199.4 L898.3,196.2 L899.6,193.2 L900.8,190.4 L902.0,187.7 L903.2,185.2 L904.4,182.8 L905.7,180.6 L906.9,178.7 L908.1,176.9 L909.3,175.3 L910.5,173.9 L911.7,172.7 L913.0,171.7 L914.2,171.0 L915.4,170.4 L916.6,170.1 L917.8,170.0 L919.0,170.0 L920.3,170.0 L921.5,170.1 L922.7,170.1 L923.9,170.2 L925.1,170.2 L926.3,170.3 L927.6,170.4 L928.8,170.6 L930.0,170.7 L931.2,170.8 L932.4,171.0 L933.7,171.2 L934.9,171.3 L936.1,171.5 L937.3,171.7 L938.5,172.0 L939.7,172.2 L941.0,172.5 L942.2,172.7 L943.4,173.0 L944.6,173.3 L945.8,173.6 L947.0,173.9 L948.3,174.2 L949.5,174.6 L950.7,174.9 L951.9,175.3 L953.1,175.7 L954.3,176.1 L955.6,176.5 L956.8,176.9 L958.0,177.3 L959.2,177.8 L960.4,178.3 L961.7,178.7 L962.9,179.2 L964.1,179.7 L965.3,180.2 L966.5,180.7 L967.7,181.2 L969.0,181.8 L970.2,182.3 L971.4,182.9 L972.6,183.5 L973.8,184.1 L975.0,184.7 L976.3,185.3 L977.5,185.9 L978.7,186.5 L979.9,187.2 L981.1,187.8 L982.3,188.5 L983.6,189.2 L984.8,189.9 L986.0,190.5 L987.2,191.3 L988.4,192.0 L989.7,192.7 L990.9,193.4 L992.1,194.2 L993.3,194.9 L994.5,195.7 L995.7,196.5 L997.0,197.3 L998.2,198.0 L999.4,198.8 L1000.6,199.7 L1001.8,200.5 L1003.0,201.3 L1004.3,202.1 L1005.5,203.0 L1006.7,203.8 L1007.9,204.7 L1009.1,205.6 L1010.3,206.4 L1011.6,207.3 L1012.8,208.2 L1014.0,209.1 L1015.2,210.0 L1016.4,210.9 L1017.7,211.8 L1018.9,212.8 L1020.1,213.7 L1021.3,214.6 L1022.5,215.6 L1023.7,216.5 L1025.0,217.5 L1026.2,218.4 L1027.4,219.4 L1028.6,220.4 L1029.8,221.3 L1031.0,222.3 L1032.3,223.3 L1033.5,224.3 L1034.7,225.3 L1035.9,226.3 L1037.1,227.3 L1038.3,228.3 L1039.6,229.3 L1040.8,230.3 L1042.0,231.3 L1043.2,232.3 L1044.4,233.4 L1045.7,234.4 L1046.9,235.4 L1048.1,236.5 L1049.3,237.5 L1050.5,238.5 L1051.7,239.6 L1053.0,240.6 L1054.2,241.6 L1055.4,242.7 L1056.6,243.7 L1057.8,244.8 L1059.0,245.8 L1060.3,246.9 L1061.5,247.9 L1062.7,249.0 L1063.9,250.0 L1065.1,251.0 L1066.3,252.1 L1067.6,253.1 L1068.8,254.2 L1070.0,255.2 L1071.2,256.3 L1072.4,257.3 L1073.7,258.4 L1074.9,259.4 L1076.1,260.4 L1077.3,261.5 L1078.5,262.5 L1079.7,263.5 L1081.0,264.6 L1082.2,265.6 L1083.4,266.6 L1084.6,267.7 L1085.8,268.7 L1087.0,269.7 L1088.3,270.7 L1089.5,271.7 L1090.7,272.7 L1091.9,273.7 L1093.1,274.7 L1094.3,275.7 L1095.6,276.7 L1096.8,277.7 L1098.0,278.7 L1099.2,279.6 L1100.4,280.6 L1101.7,281.6 L1102.9,282.5 L1104.1,283.5 L1105.3,284.4 L1106.5,285.4 L1107.7,286.3 L1109.0,287.2 L1110.2,288.2 L1111.4,289.1 L1112.6,290.0 L1113.8,290.9 L1115.0,291.8 L1116.3,292.7 L1117.5,293.6 L1118.7,294.4 L1119.9,295.3 L1121.1,296.2 L1122.3,297.0 L1123.6,297.9 L1124.8,298.7 L1126.0,299.5 L1127.2,300.3 L1128.4,301.2 L1129.7,302.0 L1130.9,302.7 L1132.1,303.5 L1133.3,304.3 L1134.5,305.1 L1135.7,305.8 L1137.0,306.6 L1138.2,307.3 L1139.4,308.0 L1140.6,308.7 L1141.8,309.5 L1143.0,310.1 L1144.3,310.8 L1145.5,311.5 L1146.7,312.2 L1147.9,312.8 L1149.1,313.5 L1150.3,314.1 L1151.6,314.7 L1152.8,315.3 L1154.0,315.9 L1155.2,316.5 L1156.4,317.1 L1157.7,317.7 L1158.9,318.2 L1160.1,318.8 L1161.3,319.3 L1162.5,319.8 L1163.7,320.3 L1165.0,320.8 L1166.2,321.3 L1167.4,321.7 L1168.6,322.2 L1169.8,322.7 L1171.0,323.1 L1172.3,323.5 L1173.5,323.9 L1174.7,324.3 L1175.9,324.7 L1177.1,325.1 L1178.3,325.4 L1179.6,325.8 L1180.8,326.1 L1182.0,326.4 L1183.2,326.7 L1184.4,327.0 L1185.7,327.3 L1186.9,327.5 L1188.1,327.8 L1189.3,328.0 L1190.5,328.3 L1191.7,328.5 L1193.0,328.7 L1194.2,328.8 L1195.4,329.0 L1196.6,329.2 L1197.8,329.3 L1199.0,329.4 L1200.3,329.6 L1201.5,329.7 L1202.7,329.8 L1203.9,329.8 L1205.1,329.9 L1206.3,329.9 L1207.6,330.0 L1208.8,330.0 L1210.0,330.0" fill="none" stroke="#BC2F31" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="846" y1="330" x2="1216" y2="330" stroke="#1f2937" stroke-width="2"/>
+<line x1="846" y1="330" x2="846" y2="162" stroke="#1f2937" stroke-width="2"/>
+<line x1="917.5866666666667" y1="330" x2="917.5866666666667" y2="170" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="917.5866666666667" cy="170" r="6" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<text x="838" y="176" font-size="16" font-weight="normal" text-anchor="end" fill="#4b5563">1e-3</text>
+<text x="838" y="335" font-size="16" font-weight="normal" text-anchor="end" fill="#4b5563">0</text>
+<text x="816.0" y="354" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">epoch 0</text>
+<text x="918.8" y="354" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">6</text>
+<text x="1210.0" y="354" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">30</text>
+<text x="1028" y="382" font-size="17" font-weight="bold" text-anchor="middle" fill="#BC2F31">20% đầu tăng nhanh, 80% sau giảm dần</text>
+<rect x="800" y="404" width="426" height="104" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="818" y="430" font-size="18" font-weight="bold" text-anchor="start" fill="#1f2937">Augmentation (chỉ khi huấn luyện)</text>
+<text x="824" y="456" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">• Nhiễu Gauss, σ = 0,05</text>
+<text x="824" y="478" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">• Co giãn biên độ ±20%</text>
+<text x="824" y="500" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">• Dịch thời gian ±0,5 s (vòng tròn)</text>
+<text x="800" y="536" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Dừng sớm theo val macro-AUC (minh họa)</text>
+<line x1="846" y1="664" x2="1200" y2="664" stroke="#1f2937" stroke-width="2"/>
+<line x1="846" y1="664" x2="846" y2="576" stroke="#1f2937" stroke-width="2"/>
+<path d="M846.0,664.0 L860.8,646.4 L875.5,633.1 L890.2,623.2 L905.0,615.7 L919.8,610.1 L934.5,605.9 L949.2,602.7 L964.0,600.3 L978.8,598.5 L993.5,597.2 L1008.2,596.1 L1023.0,595.4 L1037.8,597.4 L1052.5,596.8 L1067.2,599.2 L1082.0,598.0 L1096.8,599.9 L1111.5,598.6 L1126.2,600.5 L1141.0,599.2 L1155.8,601.1 L1170.5,599.9" fill="none" stroke="#BC2F31" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1023.0" cy="595.3833906667892" r="7" fill="#C2540A" stroke="#C2540A" stroke-width="1"/>
+<line x1="1023.0" y1="595.3833906667892" x2="1023.0" y2="664" stroke="#C2540A" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="1170.5" y1="599.8666666666667" x2="1170.5" y2="664" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="1023.0" y="686" font-size="16" font-weight="normal" text-anchor="middle" fill="#C2540A">epoch 12</text>
+<text x="1170.5" y="686" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">epoch 22</text>
+<text x="1033.0" y="626" font-size="16" font-weight="bold" text-anchor="start" fill="#C2540A">tốt nhất:</text>
+<text x="1033.0" y="646" font-size="16" font-weight="bold" text-anchor="start" fill="#C2540A">lưu checkpoint</text>
+<line x1="1023.0" y1="580" x2="1170.5" y2="580" stroke="#1f2937" stroke-width="2"/>
+<line x1="1023.0" y1="575" x2="1023.0" y2="585" stroke="#1f2937" stroke-width="2"/>
+<line x1="1170.5" y1="575" x2="1170.5" y2="585" stroke="#1f2937" stroke-width="2"/>
+<text x="1096.75" y="570" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">10 epoch không tăng → dừng</text>
+<text x="1226" y="714" font-size="16" font-weight="normal" text-anchor="end" fill="#6b7280">Đường cong lr tính từ OneCycleLR thật; đường val-AUC chỉ minh họa.</text></svg>

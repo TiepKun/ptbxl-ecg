@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Arial, Helvetica, sans-serif"><rect width="1280" height="720" fill="#ffffff"/><text x="60" y="70" font-size="38" font-weight="bold" text-anchor="start" fill="#111827">CNN + Attention: nhìn toàn bộ bản ghi cùng lúc</text>
+<rect x="65" y="105" width="190" height="110" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="160.0" y="149.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">ECG vào</text>
+<text x="160.0" y="183.0" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">12 × 1000</text>
+<line x1="259" y1="160.0" x2="288" y2="160.0" stroke="#111827" stroke-width="3.5"/>
+<polygon points="302.0,160.0 287.6,152.8 287.6,167.2" fill="#111827"/>
+<rect x="305" y="105" width="190" height="110" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="149.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Conv nén</text>
+<text x="400.0" y="183.0" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">250 token</text>
+<line x1="499" y1="160.0" x2="528" y2="160.0" stroke="#111827" stroke-width="3.5"/>
+<polygon points="542.0,160.0 527.6,152.8 527.6,167.2" fill="#111827"/>
+<rect x="545" y="105" width="190" height="110" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="640.0" y="149.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Self-attention</text>
+<text x="640.0" y="183.0" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">× 2 lớp</text>
+<line x1="739" y1="160.0" x2="768" y2="160.0" stroke="#111827" stroke-width="3.5"/>
+<polygon points="782.0,160.0 767.6,152.8 767.6,167.2" fill="#111827"/>
+<rect x="785" y="105" width="190" height="110" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="880.0" y="149.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">Gộp theo</text>
+<text x="880.0" y="183.0" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">thời gian</text>
+<line x1="979" y1="160.0" x2="1008" y2="160.0" stroke="#111827" stroke-width="3.5"/>
+<polygon points="1022.0,160.0 1007.6,152.8 1007.6,167.2" fill="#111827"/>
+<rect x="1025" y="105" width="190" height="110" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+<text x="1120.0" y="149.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">5 xác suất</text>
+<text x="1120.0" y="183.0" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">(5 lớp bệnh)</text>
+<text x="640" y="292" font-size="28" font-weight="bold" text-anchor="middle" fill="#6d28d9">Self-attention: mỗi token nhìn được mọi token khác</text>
+<path d="M250.0,480.0 L276.0,470.4 L302.0,480.0 L328.0,480.0 L338.4,489.6 L348.8,409.6 L359.2,496.0 L369.6,480.0 L406.0,480.0 L437.2,460.8 L468.4,480.0 L510.0,480.0 L510.0,480.0 L536.0,470.4 L562.0,480.0 L588.0,480.0 L598.4,489.6 L608.8,409.6 L619.2,496.0 L629.6,480.0 L666.0,480.0 L697.2,460.8 L728.4,480.0 L770.0,480.0 L770.0,480.0 L796.0,470.4 L822.0,480.0 L848.0,480.0 L858.4,489.6 L868.8,409.6 L879.2,496.0 L889.6,480.0 L926.0,480.0 L957.2,460.8 L988.4,480.0 L1030.0,480.0" fill="none" stroke="#111827" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348.8,401.6 Q478.8,340 608.8,401.6" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M608.8,401.6 Q738.8,340 868.8,401.6" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348.8,401.6 Q608.8,250 868.8,401.6" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="348.8" cy="409.6" r="7" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<text x="348.8" y="530" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 1</text>
+<circle cx="608.8" cy="409.6" r="7" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<text x="608.8" y="530" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 2</text>
+<circle cx="868.8" cy="409.6" r="7" fill="#6d28d9" stroke="#6d28d9" stroke-width="1"/>
+<text x="868.8" y="530" font-size="22" font-weight="normal" text-anchor="middle" fill="#4b5563">nhịp 3</text>
+<text x="640" y="575" font-size="24" font-weight="normal" text-anchor="middle" fill="#111827">Token ở nhịp 1 nối thẳng với nhịp 3, không phải đi qua các lớp ở giữa</text>
+<rect x="60" y="610" width="1160" height="72" rx="16" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+<text x="640" y="656.0" font-size="30" font-weight="bold" text-anchor="middle" fill="#111827">Ưu: nhìn toàn cục.   Nhược: tốn bộ nhớ theo 250² và cần nhiều dữ liệu</text>
+<text x="1220" y="706" font-size="14" font-weight="normal" text-anchor="end" fill="#6b7280">Hình minh họa khái niệm</text></svg>

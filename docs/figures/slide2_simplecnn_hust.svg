@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1280 654" width="1280" height="654" font-family="Arial, Helvetica, sans-serif"><text x="54" y="88" font-size="19" font-weight="normal" text-anchor="start" fill="#4b5563">Độ cao tấm ≈ số kênh, độ rộng ≈ độ dài chuỗi. Mỗi khối giảm độ dài một nửa. Tổng 55.621 tham số.</text>
+<rect x="54" y="228.0" width="90" height="44" rx="4" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="99.0" y="388" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">12 × 1000</text>
+<text x="99.0" y="410" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">đầu vào ECG</text>
+<rect x="180" y="175" width="130" height="150" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="245.0" y="206.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">Khối 1</text>
+<text x="245.0" y="231.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">Conv k=7</text>
+<text x="245.0" y="256.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">12 → 32 kênh</text>
+<text x="245.0" y="281.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">BN · ReLU</text>
+<text x="245.0" y="306.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">MaxPool(2)</text>
+<rect x="346" y="205.0" width="80" height="90" rx="4" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="386.0" y="388" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">32 × 500</text>
+<rect x="462" y="175" width="130" height="150" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="527.0" y="206.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">Khối 2</text>
+<text x="527.0" y="231.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">Conv k=5</text>
+<text x="527.0" y="256.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">32 → 64 kênh</text>
+<text x="527.0" y="281.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">BN · ReLU</text>
+<text x="527.0" y="306.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">MaxPool(2)</text>
+<rect x="628" y="185.0" width="64" height="130" rx="4" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="660.0" y="388" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">64 × 250</text>
+<rect x="728" y="175" width="130" height="150" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="793.0" y="206.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">Khối 3</text>
+<text x="793.0" y="231.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">Conv k=5</text>
+<text x="793.0" y="256.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">64 → 128 kênh</text>
+<text x="793.0" y="281.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">BN · ReLU</text>
+<text x="793.0" y="306.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">MaxPool(2)</text>
+<rect x="894" y="160.0" width="50" height="180" rx="4" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="919.0" y="388" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">128 × 125</text>
+<rect x="980" y="175" width="120" height="150" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="1040.0" y="206.0" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">PoolHead</text>
+<text x="1040.0" y="231.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">mean ‖ max</text>
+<text x="1040.0" y="256.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">→ 256 chiều</text>
+<text x="1040.0" y="281.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">Dropout</text>
+<text x="1040.0" y="306.0" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">Linear → 5</text>
+<rect x="1136" y="175" width="90" height="150" rx="10" fill="#E5E7EB" stroke="#374151" stroke-width="2"/>
+<text x="1181.0" y="202.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#374151">NORM</text>
+<text x="1181.0" y="229.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#374151">MI</text>
+<text x="1181.0" y="256.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#374151">STTC</text>
+<text x="1181.0" y="283.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#374151">CD</text>
+<text x="1181.0" y="310.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#374151">HYP</text>
+<text x="1181" y="388" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">5 xác suất</text>
+<line x1="147" y1="250" x2="164" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="178.0,250.0 163.6,242.8 163.6,257.2" fill="#1f2937"/>
+<line x1="313" y1="250" x2="330" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="344.0,250.0 329.6,242.8 329.6,257.2" fill="#1f2937"/>
+<line x1="429" y1="250" x2="446" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="460.0,250.0 445.6,242.8 445.6,257.2" fill="#1f2937"/>
+<line x1="595" y1="250" x2="612" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="626.0,250.0 611.6,242.8 611.6,257.2" fill="#1f2937"/>
+<line x1="695" y1="250" x2="712" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="726.0,250.0 711.6,242.8 711.6,257.2" fill="#1f2937"/>
+<line x1="861" y1="250" x2="878" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="892.0,250.0 877.6,242.8 877.6,257.2" fill="#1f2937"/>
+<line x1="947" y1="250" x2="964" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="978.0,250.0 963.6,242.8 963.6,257.2" fill="#1f2937"/>
+<line x1="1103" y1="250" x2="1120" y2="250" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="1134.0,250.0 1119.6,242.8 1119.6,257.2" fill="#1f2937"/>
+<text x="54" y="462" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Bên trong một khối</text>
+<rect x="54" y="482" width="140" height="66" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="124.0" y="509.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">Conv1d</text>
+<text x="124.0" y="533.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">trích đặc trưng</text>
+<line x1="196" y1="515" x2="208" y2="515" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="222.0,515.0 207.6,507.8 207.6,522.2" fill="#1f2937"/>
+<rect x="224" y="482" width="140" height="66" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="294.0" y="509.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">BatchNorm1d</text>
+<text x="294.0" y="533.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">chuẩn hóa</text>
+<line x1="366" y1="515" x2="378" y2="515" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="392.0,515.0 377.6,507.8 377.6,522.2" fill="#1f2937"/>
+<rect x="394" y="482" width="140" height="66" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="464.0" y="509.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">ReLU</text>
+<text x="464.0" y="533.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">thêm phi tuyến</text>
+<line x1="536" y1="515" x2="548" y2="515" stroke="#1f2937" stroke-width="2.5"/>
+<polygon points="562.0,515.0 547.6,507.8 547.6,522.2" fill="#1f2937"/>
+<rect x="564" y="482" width="140" height="66" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="634.0" y="509.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">MaxPool1d(2)</text>
+<text x="634.0" y="533.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">độ dài ÷ 2</text>
+<text x="54" y="590" font-size="22" font-weight="bold" text-anchor="start" fill="#1f2937">y = MaxPool( ReLU( BN( Conv(x) ) ) )</text>
+<text x="54" y="622" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Conv không có bias vì BatchNorm ngay sau đã có tham số dịch (β).</text>
+<text x="54" y="650" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Tổng: 55.621 tham số, mức chuẩn nhỏ có chủ ý.</text>
+<text x="760" y="462" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Vùng nhìn của mạng (cùng tỉ lệ)</text>
+<text x="760" y="500" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Cả bản ghi: 10 s</text>
+<rect x="760" y="508" width="466" height="18" rx="2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="1236" y="522" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937"></text>
+<text x="760" y="556" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Một nhịp tim ≈ 0,8 s (75 nhịp/phút)</text>
+<rect x="760" y="564" width="37.28" height="18" rx="2" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="807.28" y="578" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937"></text>
+<text x="760" y="612" font-size="16" font-weight="bold" text-anchor="start" fill="#C2540A">SimpleCNN nhìn 38 mẫu = 0,38 s</text>
+<rect x="760" y="620" width="17.708" height="18" rx="2" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="787.708" y="634" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937"></text>
+<text x="760" y="664" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Ngắn hơn một nhịp tim: mạng chỉ thấy từng đoạn nhỏ.</text></svg>
