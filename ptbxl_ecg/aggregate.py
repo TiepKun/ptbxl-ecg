@@ -14,6 +14,20 @@ import pandas as pd
 from .data import SUPERCLASSES
 
 
+def optimizer_of(df: pd.DataFrame) -> pd.Series:
+    """Tên optimizer của từng lượt chạy, đọc từ cột config (JSON); log cũ không ghi thì là AdamW."""
+    import json
+
+    def one(c):
+        try:
+            return json.loads(c).get("opt", "adamw")
+        except (TypeError, ValueError, AttributeError):
+            return "adamw"
+    if "config" not in df.columns:
+        return pd.Series("adamw", index=df.index)
+    return df["config"].map(one)
+
+
 def summarize_runs(df: pd.DataFrame) -> pd.DataFrame:
     """Gộp các lượt chạy thành bảng trung bình ± độ lệch chuẩn theo (model, leads, aug).
 
@@ -25,7 +39,11 @@ def summarize_runs(df: pd.DataFrame) -> pd.DataFrame:
     - Sắp xếp giảm dần theo test_auc_mean.
     """
     keys = ["model", "leads", "aug"]
-    df = df[df["group"] != "dev"]
+    df = df[df["group"] != "dev"].copy()
+    # Lượt dùng optimizer khác AdamW (nhóm opt) trùng (model, leads, aug, seed) với nhóm main:
+    # gắn tên optimizer vào model (ví dụ "gru_sgd") để không bị gộp hay xóa nhầm.
+    opt = optimizer_of(df)
+    df.loc[opt != "adamw", "model"] = df["model"] + "_" + opt
     df = df.drop_duplicates(subset=keys + ["seed"], keep="last")  # CSV ghi nối tiếp -> dòng sau là lần chạy mới hơn
 
     metrics = ["test_auc", "val_auc", "test_f1_macro"] + [f"auc_{c}" for c in SUPERCLASSES]

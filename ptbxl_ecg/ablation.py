@@ -5,6 +5,7 @@ Các nhóm (group):
     leads  : ablation (a) số chuyển đạo: limb6 và II (12 chuyển đạo đã có ở nhóm main)
     aug    : ablation (b) augmentation tắt (bật đã có ở nhóm main)
     all    : cả ba nhóm trên
+    opt    : (thêm, không nằm trong all) optimizer Adam và SGD; AdamW đã có ở nhóm main
 
 Ví dụ:
     python -m ptbxl_ecg.ablation --group all --seeds 0 1 2 --epochs 30 --model resnet1d
@@ -31,8 +32,9 @@ def build_jobs(group: str, model: str, seeds: list[int]) -> list[dict]:
       - group "leads" ("leads" hoặc "all"): mô hình `model`, leads lần lượt "limb6" và "II", aug=True.
       - group "aug" ("aug" hoặc "all"): mô hình `model`, leads="12", aug=False.
     Giá trị aug phải là bool thật (True/False). 12 chuyển đạo có augmentation đã có ở nhóm main nên không lặp lại.
+      - group "opt" (chỉ khi group là "opt"): mô hình `model`, leads="12", aug=True, optimizer "adam" và "sgd".
     """
-    if group not in ("main", "leads", "aug", "all"):
+    if group not in ("main", "leads", "aug", "all", "opt"):
         raise ValueError(f"group không hợp lệ: {group}")
     jobs = []
     # Seed ở vòng ngoài: chạy hết seed 0 của mọi cấu hình trước, nên nếu Colab ngắt giữa chừng
@@ -45,16 +47,21 @@ def build_jobs(group: str, model: str, seeds: list[int]) -> list[dict]:
                      for ld in ("limb6", "II")]
         if group in ("aug", "all"):
             jobs.append(dict(group="aug", model=model, leads="12", aug=False, seed=int(seed)))
+        if group == "opt":
+            jobs += [dict(group="opt", model=model, leads="12", aug=True, seed=int(seed), optimizer=o)
+                     for o in ("adam", "sgd")]
     return jobs
 
 
 def job_name(j: dict) -> str:
-    return f"{j['group']}_{j['model']}_{j['leads']}_aug{int(j['aug'])}_s{j['seed']}"
+    name = f"{j['group']}_{j['model']}_{j['leads']}_aug{int(j['aug'])}_s{j['seed']}"
+    opt = j.get("optimizer", "adamw")
+    return name if opt == "adamw" else f"{name}_{opt}"
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--group", choices=["main", "leads", "aug", "all"], default="all")
+    ap.add_argument("--group", choices=["main", "leads", "aug", "all", "opt"], default="all")
     ap.add_argument("--model", choices=MODEL_NAMES, default="resnet1d",
                     help="mô hình dùng cho ablation leads/aug (chọn mô hình tốt nhất ở nhóm main)")
     ap.add_argument("--models", nargs="+", choices=MODEL_NAMES, default=None,
@@ -82,7 +89,8 @@ def main(argv=None) -> None:
         argv_i = ["--data-dir", a.data_dir, "--out-dir", a.out_dir, "--log-csv", a.log_csv,
                   "--epochs", str(a.epochs), "--batch-size", str(a.batch_size),
                   "--group", j["group"], "--model", j["model"], "--leads", j["leads"],
-                  "--seed", str(j["seed"]), "--aug" if j["aug"] else "--no-aug"]
+                  "--seed", str(j["seed"]), "--aug" if j["aug"] else "--no-aug",
+                  "--optimizer", j.get("optimizer", "adamw"), "--run-name", name]
         if a.max_train:
             argv_i += ["--max-train", str(a.max_train)]
         run(get_args(argv_i))

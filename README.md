@@ -79,6 +79,7 @@ python -m pytest -q tests/test_A_data_eval.py      # A: dữ liệu, đặc trư
 python -m pytest -q tests/test_B_cnn_train.py      # B: mô hình CNN/attention, vòng huấn luyện
 python -m pytest -q tests/test_C_rnn_ablation.py   # C: mô hình RNN, lưới ablation, saliency
 python -m pytest -q tests/test_pipeline.py         # cả nhóm, sau cùng: huấn luyện 1 epoch mọi mô hình trên dữ liệu giả
+python -m pytest -q tests/test_viz.py tests/test_optim_logging.py   # phần thêm: trực quan hóa, optimizer, log theo bước
 ```
 
 Khi chưa cài đặt, test báo lỗi `NotImplementedError: TODO [A|B|C] ...`; đó là chủ ý. Sau khi mọi phần xong, thử cả pipeline:
@@ -121,9 +122,11 @@ python -m ptbxl_ecg.train --model gru --leads limb6 --no-aug --group leads
 # (3) Toàn bộ lưới thí nghiệm (xem trước bằng --dry-run)
 python -m ptbxl_ecg.ablation --group main  --seeds 0 1 2 --epochs 30
 python -m ptbxl_ecg.ablation --group all   --seeds 0 1 2 --epochs 30 --model resnet1d   # + leads + aug
+python -m ptbxl_ecg.ablation --group opt   --seeds 0 1 2 --epochs 30 --model gru        # thêm: Adam, SGD
 
 # (4) Bảng trung bình ± std và biểu đồ -> results/
 python -m ptbxl_ecg.aggregate
+python -m ptbxl_ecg.viz --log-csv logs/experiments.csv --out-dir results/figures       # hình so sánh từ log
 
 # (5) Phân tích: chuyển đạo nào quan trọng nhất cho từng lớp
 python -m ptbxl_ecg.saliency --run-dir runs/main_resnet1d_12_aug1_s0
@@ -137,6 +140,11 @@ Nhóm thí nghiệm:
 | `main` | `cnn_simple`, `resnet1d`, `gru`, `lstm`, `cnn_attn`; 12 chuyển đạo; có augmentation | ablation (c): kiến trúc |
 | `leads` | mô hình đã chọn với `limb6` và `II` (12 chuyển đạo lấy từ `main`) | ablation (a): số chuyển đạo |
 | `aug` | mô hình đã chọn với `--no-aug` | ablation (b): augmentation |
+| `opt` | mô hình đã chọn với `--optimizer adam` và `sgd` (AdamW lấy từ `main`); không nằm trong `all` | ablation (d, thêm): optimizer |
+
+Mỗi lượt chạy lưu `runs/<tên>/history.csv` (theo epoch) và `steps.csv` (theo bước: loss, chuẩn gradient trước khi cắt,
+hệ số scale của AMP, learning rate). Lượt chạy trước khi có `steps.csv` thì chỉ có `history.csv`.
+Optimizer được ghi trong cột `config` của log (log cũ không ghi được hiểu là AdamW). lr của SGD (1e-2) theo thông lệ, chưa tinh chỉnh.
 
 Bốn mô hình chính được đặt có số tham số xấp xỉ nhau (khoảng 0,49-0,52 triệu với 12 chuyển đạo); số tham số của mỗi lượt chạy
 được ghi trong log. Muốn đổi kích thước: `--model-kwargs '{"hidden": 128}'` (xem tham số trong `models.py`).

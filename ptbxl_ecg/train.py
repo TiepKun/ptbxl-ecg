@@ -3,6 +3,9 @@
 Ví dụ:
     python -m ptbxl_ecg.train --model resnet1d --seed 0 --group main
     python -m ptbxl_ecg.train --model gru --leads limb6 --no-aug --group leads
+    python -m ptbxl_ecg.train --model gru --optimizer sgd --group opt
+Mỗi lượt lưu runs/<tên>/: history.csv (theo epoch), steps.csv (theo bước: loss, chuẩn gradient, hệ số AMP, lr),
+best.pt, preds_val.npy, preds_test.npy, config.json, test_metrics.json.
 """
 from __future__ import annotations
 
@@ -33,6 +36,22 @@ def set_seed(seed: int) -> None:
     torch.backends.cudnn.benchmark = False
 
 
+# lr tối đa (của OneCycleLR) và weight decay mặc định cho từng optimizer.
+# AdamW là cấu hình chính của mọi nhóm thí nghiệm. Adam để weight decay = 0 nên AdamW so với Adam cho thấy tác dụng của
+# weight decay tách rời. SGD cần lr lớn hơn Adam khoảng 10 lần; giá trị này theo thông lệ, KHÔNG được tinh chỉnh.
+OPT_DEFAULTS = {"adamw": (1e-3, 1e-2), "adam": (1e-3, 0.0), "sgd": (1e-2, 5e-4)}
+
+
+def make_optimizer(name: str, params, lr: float, weight_decay: float) -> torch.optim.Optimizer:
+    if name == "adamw":
+        return torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
+    if name == "adam":
+        return torch.optim.Adam(params, lr=lr, weight_decay=weight_decay)
+    if name == "sgd":
+        return torch.optim.SGD(params, lr=lr, momentum=0.9, nesterov=True, weight_decay=weight_decay)
+    raise ValueError(f"optimizer không hợp lệ: {name}")
+
+
 def get_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--data-dir", default="data/processed")
@@ -42,13 +61,15 @@ def get_args(argv=None) -> argparse.Namespace:
     p.add_argument("--aug", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--batch-size", type=int, default=128)
-    p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--weight-decay", type=float, default=1e-2)
+    p.add_argument("--optimizer", choices=list(OPT_DEFAULTS), default="adamw",
+                   help="adamw (mặc định), adam hoặc sgd (momentum 0.9, Nesterov)")
+    p.add_argument("--lr", type=float, default=None, help="mặc định theo optimizer, xem OPT_DEFAULTS")
+    p.add_argument("--weight-decay", type=float, default=None, help="mặc định theo optimizer, xem OPT_DEFAULTS")
     p.add_argument("--patience", type=int, default=10, help="dừng sớm nếu val AUC không tăng")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--amp", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--max-train", type=int, default=None, help="giới hạn số mẫu train (debug)")
-    p.add_argument("--group", default="dev", help="nhãn nhóm thí nghiệm: main / leads / aug / dev")
+    p.add_argument("--group", default="dev", help="nhãn nhóm thí nghiệm: main / leads / aug / opt / dev")
     p.add_argument("--run-name", default=None)
     p.add_argument("--out-dir", default="runs")
     p.add_argument("--log-csv", default="logs/experiments.csv")
@@ -94,13 +115,17 @@ class EarlyStopper:
 
 
 def train_one_epoch(model, X, Y, opt, sched, scaler, loss_fn, *, bs: int, steps: int,
-                    device: torch.device, use_amp: bool, aug: bool) -> float:
+                    device: torch.device, use_amp: bool, aug: bool, step_log: list | None = None) -> float:
     """Huấn luyện một epoch, trả về loss trung bình trên `steps` bước.
 
     Mỗi bước: lấy batch ngẫu nhiên không lặp (hoán vị mới mỗi epoch), đưa lên `device`,
     augment nếu `aug`, tính loss trong autocast (chuyển logit về float trước khi tính loss),
     backward qua `scaler`, unscale rồi cắt gradient (max-norm 1.0), bước optimizer, scaler.update,
     bước scheduler (sched.step() sau MỖI bước, vì OneCycleLR đếm theo bước).
+
+    Nếu truyền `step_log` (list), mỗi bước ghi thêm một dict: loss, grad_norm (chuẩn gradient TRƯỚC khi cắt,
+    đã unscale), clipped (có bị cắt không), amp_scale (hệ số scale AMP dùng ở bước này), skipped (AMP bỏ qua
+    bước vì gradient tràn số inf/NaN) và lr (learning rate dùng ở bước này).
     """
     model.train()
     n = len(X)
@@ -122,11 +147,16 @@ def train_one_epoch(model, X, Y, opt, sched, scaler, loss_fn, *, bs: int, steps:
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(opt)                       # phải unscale trước khi cắt gradient
-        nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        gnorm = nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)   # trả về chuẩn TRƯỚC khi cắt
+        scale, lr = scaler.get_scale(), opt.param_groups[0]["lr"]
         scaler.step(opt)
         scaler.update()
         sched.step()                               # OneCycleLR đếm theo bước, không theo epoch
         total += loss.item()
+        if step_log is not None:
+            g = float(gnorm)
+            step_log.append({"loss": loss.item(), "grad_norm": g, "clipped": int(g > 1.0),
+                             "amp_scale": float(scale), "skipped": int(not np.isfinite(g)), "lr": lr})
     return total / steps
 
 
@@ -136,7 +166,12 @@ def run(args: argparse.Namespace) -> dict:
     device = torch.device("cuda" if (args.device == "auto" and torch.cuda.is_available())
                           else ("cpu" if args.device == "auto" else args.device))
     use_amp = bool(args.amp and device.type == "cuda")
+    d_lr, d_wd = OPT_DEFAULTS[args.optimizer]
+    args.lr = d_lr if args.lr is None else args.lr
+    args.weight_decay = d_wd if args.weight_decay is None else args.weight_decay
     run_name = args.run_name or f"{args.group}_{args.model}_{args.leads}_aug{int(args.aug)}_s{args.seed}"
+    if args.run_name is None and args.optimizer != "adamw":
+        run_name += f"_{args.optimizer}"     # giữ nguyên tên cũ cho AdamW để không phải chạy lại
     run_dir = Path(args.out_dir) / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -158,23 +193,30 @@ def run(args: argparse.Namespace) -> dict:
 
     bs = min(args.batch_size, len(Xtr))
     steps = max(1, len(Xtr) // bs)
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    opt = make_optimizer(args.optimizer, model.parameters(), args.lr, args.weight_decay)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.epochs * steps,
                                                 pct_start=0.2)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     loss_fn = nn.BCEWithLogitsLoss()
 
     # ---- vòng huấn luyện ----
-    history, stopper = [], EarlyStopper(args.patience)
+    history, step_rows, stopper = [], [], EarlyStopper(args.patience)
     t0 = time.time()
     for epoch in range(1, args.epochs + 1):
+        ep_log: list = []
         train_loss = train_one_epoch(model, Xtr, Ytr, opt, sched, scaler, loss_fn, bs=bs, steps=steps,
-                                     device=device, use_amp=use_amp, aug=args.aug)
+                                     device=device, use_amp=use_amp, aug=args.aug, step_log=ep_log)
+        step_rows += [{"epoch": epoch, "step": (epoch - 1) * steps + i, **r} for i, r in enumerate(ep_log)]
         val_logits = predict_logits(model, Xva, device)
         val_loss = loss_fn(val_logits, Yva).item()
         val_auc = macro_auc(Yva.numpy(), torch.sigmoid(val_logits).numpy())
+        g = np.array([r["grad_norm"] for r in ep_log])
         history.append({"epoch": epoch, "train_loss": train_loss, "val_loss": val_loss,
                         "val_auc": val_auc, "lr": sched.get_last_lr()[0],
+                        "grad_norm_median": float(np.median(g[np.isfinite(g)])) if np.isfinite(g).any() else np.nan,
+                        "clip_frac": float(np.mean([r["clipped"] for r in ep_log])),
+                        "amp_skipped": int(sum(r["skipped"] for r in ep_log)),
+                        "amp_scale": float(scaler.get_scale()),
                         "elapsed_s": time.time() - t0})
         print(f"  epoch {epoch:02d} | train {train_loss:.4f} | val {val_loss:.4f} | "
               f"val AUC {val_auc:.4f}")
@@ -190,6 +232,7 @@ def run(args: argparse.Namespace) -> dict:
     metrics = summarize(Yva.numpy(), p_val, Yte.numpy(), p_test)
 
     pd.DataFrame(history).to_csv(run_dir / "history.csv", index=False)
+    pd.DataFrame(step_rows).to_csv(run_dir / "steps.csv", index=False)   # thống kê theo từng bước (vài trăm KB)
     torch.save({"state_dict": stopper.best_state, "model": args.model, "model_kwargs": kw,
                 "leads": args.leads, "n_classes": len(SUPERCLASSES)}, run_dir / "best.pt")
     np.save(run_dir / "preds_val.npy", p_val)
@@ -200,7 +243,7 @@ def run(args: argparse.Namespace) -> dict:
     row = {"run_name": run_name, "group": args.group, "model": args.model, "leads": args.leads,
            "aug": int(args.aug), "seed": args.seed, "params": n_params,
            "epochs_run": len(history), "best_epoch": stopper.best_epoch, "train_time_s": round(train_time, 1),
-           "device": str(device), "config": json.dumps({"lr": args.lr, "bs": bs,
+           "device": str(device), "config": json.dumps({"opt": args.optimizer, "lr": args.lr, "bs": bs,
                                                          "wd": args.weight_decay, "kw": kw}),
            **metrics}
     append_row(args.log_csv, row)
