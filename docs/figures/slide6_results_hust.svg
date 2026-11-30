@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1280 654" width="1280" height="654" font-family="Arial, Helvetica, sans-serif"><text x="54" y="88" font-size="19" font-weight="normal" text-anchor="start" fill="#4b5563">Cả ba mô hình CNN đều vượt xa mốc thủ công; chênh lệch giữa chúng nhỏ. Thanh lỗi = ± 1 độ lệch chuẩn của 3 seed.</text>
+<text x="54" y="126" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Test macro-AUC theo mô hình</text>
+<text x="66" y="166" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">Logistic Regression</text>
+<line x1="294.74590567935104" y1="160" x2="294.74590567935104" y2="160" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="294.74590567935104" cy="160" r="7" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<text x="308.74590567935104" y="166" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937">0,8532</text>
+<text x="66" y="212" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">Random Forest</text>
+<line x1="297.1971362708842" y1="206" x2="299.66587559998675" y2="206" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="298.4315059354355" cy="206" r="7" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<text x="312.4315059354355" y="212" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937">0,8542</text>
+<rect x="54" y="234" width="566" height="40" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="66" y="258" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
+<line x1="526.6154339372622" y1="252" x2="531.0711835987968" y2="252" stroke="#BC2F31" stroke-width="3"/>
+<circle cx="528.8433087680295" cy="252" r="7" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<text x="542.8433087680295" y="258" font-size="16" font-weight="bold" text-anchor="start" fill="#1f2937">0,9220</text>
+<rect x="54" y="280" width="566" height="40" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="66" y="304" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
+<line x1="537.0893137013032" y1="298" x2="540.586642838652" y2="298" stroke="#BC2F31" stroke-width="3"/>
+<circle cx="538.8379782699776" cy="298" r="7" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<text x="552.8379782699776" y="304" font-size="16" font-weight="bold" text-anchor="start" fill="#1f2937">0,9250</text>
+<rect x="54" y="326" width="566" height="40" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="66" y="350" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">CNN + Attention</text>
+<line x1="513.623166131433" y1="344" x2="520.3587116004435" y2="344" stroke="#BC2F31" stroke-width="3"/>
+<circle cx="516.9909388659382" cy="344" r="7" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<text x="530.9909388659382" y="350" font-size="16" font-weight="bold" text-anchor="start" fill="#1f2937">0,9185</text>
+<text x="66" y="396" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">BiLSTM</text>
+<line x1="528.0647297688683" y1="390" x2="546.8508220101756" y2="390" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="537.457775889522" cy="390" r="7" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<text x="551.457775889522" y="396" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937">0,9245</text>
+<text x="66" y="442" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">BiGRU</text>
+<line x1="540.9998512906056" y1="436" x2="544.1650005312092" y2="436" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="542.5824259109074" cy="436" r="7" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<text x="556.5824259109074" y="442" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937">0,9261</text>
+<line x1="250" y1="472" x2="590" y2="472" stroke="#1f2937" stroke-width="2"/>
+<line x1="284.00000000000006" y1="472" x2="284.00000000000006" y2="478" stroke="#1f2937" stroke-width="2"/>
+<text x="284.00000000000006" y="498" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">0,85</text>
+<line x1="386.0000000000001" y1="472" x2="386.0000000000001" y2="478" stroke="#1f2937" stroke-width="2"/>
+<text x="386.0000000000001" y="498" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">0,88</text>
+<line x1="488.0000000000003" y1="472" x2="488.0000000000003" y2="478" stroke="#1f2937" stroke-width="2"/>
+<text x="488.0000000000003" y="498" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">0,91</text>
+<line x1="590.0" y1="472" x2="590.0" y2="478" stroke="#1f2937" stroke-width="2"/>
+<text x="590.0" y="498" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">0,94</text>
+<text x="672" y="126" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">AUC theo lớp (trung bình 3 seed)</text>
+<text x="854.0" y="158" font-size="17" font-weight="bold" text-anchor="middle" fill="#4b5563">NORM</text>
+<text x="934.0" y="158" font-size="17" font-weight="bold" text-anchor="middle" fill="#4b5563">MI</text>
+<text x="1014.0" y="158" font-size="17" font-weight="bold" text-anchor="middle" fill="#4b5563">STTC</text>
+<text x="1094.0" y="158" font-size="17" font-weight="bold" text-anchor="middle" fill="#4b5563">CD</text>
+<text x="1174.0" y="158" font-size="17" font-weight="bold" text-anchor="middle" fill="#4b5563">HYP</text>
+<rect x="672" y="170" width="554" height="38" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="684" y="196" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
+<text x="854.0" y="196" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,942</text>
+<text x="934.0" y="196" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">0,927</text>
+<text x="1014.0" y="196" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,933</text>
+<text x="1094.0" y="196" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,917</text>
+<text x="1174.0" y="196" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,891</text>
+<rect x="672" y="214" width="554" height="38" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="684" y="240" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
+<text x="854.0" y="240" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">0,945</text>
+<text x="934.0" y="240" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,924</text>
+<text x="1014.0" y="240" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">0,937</text>
+<text x="1094.0" y="240" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">0,921</text>
+<text x="1174.0" y="240" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">0,899</text>
+<rect x="672" y="258" width="554" height="38" rx="8" fill="#FBE6E4" stroke="#BC2F31" stroke-width="1.5"/>
+<text x="684" y="284" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">CNN + Attention</text>
+<text x="854.0" y="284" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,942</text>
+<text x="934.0" y="284" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,924</text>
+<text x="1014.0" y="284" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,930</text>
+<text x="1094.0" y="284" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,910</text>
+<text x="1174.0" y="284" font-size="17" font-weight="normal" text-anchor="middle" fill="#1f2937">0,886</text>
+<rect x="1136" y="144" width="76" height="170" rx="8" fill="none" stroke="#C2540A" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="672" y="340" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">In đậm = tốt nhất trong ba mô hình. HYP khó nhất: AUC chỉ 0,886–0,899.</text>
+<text x="672" y="384" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Chi phí huấn luyện</text>
+<text x="862" y="412" font-size="16" font-weight="bold" text-anchor="start" fill="#4b5563">Tham số</text>
+<text x="982" y="412" font-size="16" font-weight="bold" text-anchor="start" fill="#4b5563">s mỗi lượt (T4)</text>
+<text x="1112" y="412" font-size="16" font-weight="bold" text-anchor="start" fill="#4b5563">Epoch tốt nhất</text>
+<rect x="672" y="424" width="554" height="34" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="684" y="448" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
+<text x="862" y="448" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">55.621</text>
+<text x="982" y="448" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">33</text>
+<text x="1112" y="448" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">28</text>
+<rect x="672" y="464" width="554" height="34" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="684" y="488" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
+<text x="862" y="488" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">494.533</text>
+<text x="982" y="488" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">52</text>
+<text x="1112" y="488" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">18</text>
+<rect x="672" y="504" width="554" height="34" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="684" y="528" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">CNN + Attention</text>
+<text x="862" y="528" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">523.269</text>
+<text x="982" y="528" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">136</text>
+<text x="1112" y="528" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">14</text>
+<rect x="54" y="582" width="380" height="100" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="244.0" y="612.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">ResNet1D cao nhất trong ba</text>
+<text x="244.0" y="638.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">hơn SimpleCNN 0,003,</text>
+<text x="244.0" y="664.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">hơn CNN+Attention 0,006 AUC</text>
+<rect x="450" y="582" width="380" height="100" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="640.0" y="612.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">SimpleCNN đáng giá</text>
+<text x="640.0" y="638.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">9× ít tham số hơn ResNet1D,</text>
+<text x="640.0" y="664.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">huấn luyện nhanh hơn 1,6×</text>
+<rect x="846" y="582" width="380" height="100" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="1036.0" y="612.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">Attention thấp nhất trong ba</text>
+<text x="1036.0" y="638.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">dừng sớm nhất (epoch ≈ 14); có thể</text>
+<text x="1036.0" y="664.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">thiếu dữ liệu, chưa kiểm chứng</text>
+<text x="54" y="708" font-size="16" font-weight="normal" text-anchor="start" fill="#6b7280">Mô hình chính cùng ngân sách ≈ 0,5 M tham số; seed 0, 1, 2; ngưỡng F1 chọn trên val.</text></svg>

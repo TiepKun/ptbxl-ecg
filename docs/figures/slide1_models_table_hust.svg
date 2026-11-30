@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 66 1280 654" width="1280" height="654" font-family="Arial, Helvetica, sans-serif"><text x="54" y="88" font-size="19" font-weight="normal" text-anchor="start" fill="#4b5563">Các mô hình chính cùng cỡ ≈ 0,5 triệu tham số, nên khác biệt đến từ kiến trúc. SimpleCNN nhỏ có chủ ý.</text>
+<text x="62" y="140" font-size="18" font-weight="bold" text-anchor="start" fill="#4b5563">Mô hình</text>
+<text x="298" y="140" font-size="18" font-weight="bold" text-anchor="start" fill="#4b5563">Số tham số</text>
+<text x="658" y="140" font-size="18" font-weight="bold" text-anchor="start" fill="#4b5563">Vùng nhìn</text>
+<text x="888" y="140" font-size="18" font-weight="bold" text-anchor="start" fill="#4b5563">Test macro-AUC (3 seed)</text>
+<line x1="54" y1="154" x2="1226" y2="154" stroke="#9ca3af" stroke-width="2"/>
+<rect x="54" y="166" width="1172" height="58" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="70" y="194" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
+<text x="70" y="216" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">phần của B</text>
+<rect x="298" y="180" width="24.205435185185184" height="28" rx="4" fill="#BC2F31" stroke="#BC2F31" stroke-width="0"/>
+<text x="332.2054351851852" y="200" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">55.621</text>
+<text x="658" y="200" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">0,38 s (38 mẫu)</text>
+<text x="888" y="200" font-size="18" font-weight="bold" text-anchor="start" fill="#1f2937">0,9220 ± 0,0007</text>
+<line x1="1090" y1="206" x2="1216" y2="206" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1203.4200621498958" cy="206" r="6" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<rect x="54" y="232" width="1172" height="58" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="70" y="260" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
+<text x="70" y="282" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">phần của B</text>
+<rect x="298" y="246" width="215.21343518518518" height="28" rx="4" fill="#BC2F31" stroke="#BC2F31" stroke-width="0"/>
+<text x="523.2134351851852" y="266" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">494.533</text>
+<text x="658" y="266" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">2,9 s (291 mẫu)</text>
+<text x="888" y="266" font-size="18" font-weight="bold" text-anchor="start" fill="#1f2937">0,9250 ± 0,0005</text>
+<line x1="1090" y1="272" x2="1216" y2="272" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1208.0499458162394" cy="272" r="6" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<rect x="54" y="298" width="1172" height="58" rx="10" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="70" y="326" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">CNN + Attention</text>
+<text x="70" y="348" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">phần của B</text>
+<rect x="298" y="312" width="227.71891666666667" height="28" rx="4" fill="#BC2F31" stroke="#BC2F31" stroke-width="0"/>
+<text x="535.7189166666667" y="332" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">523.269</text>
+<text x="658" y="332" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">toàn bản ghi (attention)</text>
+<text x="888" y="332" font-size="18" font-weight="bold" text-anchor="start" fill="#1f2937">0,9185 ± 0,0010</text>
+<line x1="1090" y1="338" x2="1216" y2="338" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1197.9296260923095" cy="338" r="6" fill="#BC2F31" stroke="#BC2F31" stroke-width="1"/>
+<rect x="54" y="364" width="1172" height="58" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="70" y="392" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">BiGRU</text>
+<text x="70" y="414" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">phần của C</text>
+<rect x="298" y="378" width="212.0905462962963" height="28" rx="4" fill="#9ca3af" stroke="#9ca3af" stroke-width="0"/>
+<text x="520.0905462962963" y="398" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">487.357</text>
+<text x="658" y="398" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">toàn bản ghi (hai chiều)</text>
+<text x="888" y="398" font-size="18" font-weight="normal" text-anchor="start" fill="#1f2937">0,9261 ± 0,0005</text>
+<line x1="1090" y1="404" x2="1216" y2="404" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1209.7845061204937" cy="404" r="6" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="430" width="1172" height="58" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="70" y="458" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">BiLSTM</text>
+<text x="70" y="480" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">phần của C</text>
+<rect x="298" y="444" width="213.5423240740741" height="28" rx="4" fill="#9ca3af" stroke="#9ca3af" stroke-width="0"/>
+<text x="521.542324074074" y="464" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">490.693</text>
+<text x="658" y="464" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">toàn bản ghi (hai chiều)</text>
+<text x="888" y="464" font-size="18" font-weight="normal" text-anchor="start" fill="#1f2937">0,9245 ± 0,0028</text>
+<line x1="1090" y1="470" x2="1216" y2="470" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1207.4105873605872" cy="470" r="6" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="496" width="1172" height="58" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="70" y="524" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Logistic Regression</text>
+<text x="70" y="546" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">mốc so sánh</text>
+<text x="298" y="530" font-size="17" font-weight="normal" text-anchor="start" fill="#4b5563">không có (sklearn)</text>
+<text x="658" y="530" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">132 đặc trưng thủ công</text>
+<text x="888" y="530" font-size="18" font-weight="normal" text-anchor="start" fill="#1f2937">0,8532</text>
+<line x1="1090" y1="536" x2="1216" y2="536" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="1094.9778827779346" cy="536" r="6" fill="#9ca3af" stroke="#9ca3af" stroke-width="1"/>
+<text x="1090" y="576" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">0,85</text>
+<text x="1216" y="576" font-size="16" font-weight="normal" text-anchor="end" fill="#4b5563">0,93</text>
+<rect x="54" y="598" width="380" height="66" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="244.0" y="624.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">Học sâu hơn mốc thủ công</text>
+<text x="244.0" y="650.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">+0,065 đến +0,073 AUC so với LR</text>
+<rect x="450" y="598" width="380" height="66" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="640.0" y="624.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">Năm mô hình sát nhau</text>
+<text x="640.0" y="650.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">chênh tối đa 0,0075 AUC</text>
+<rect x="846" y="598" width="380" height="66" rx="10" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="1036.0" y="624.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">SimpleCNN rất tiết kiệm</text>
+<text x="1036.0" y="650.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">9× ít tham số hơn ResNet1D, AUC kém 0,003</text></svg>

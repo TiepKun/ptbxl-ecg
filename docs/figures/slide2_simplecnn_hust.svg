@@ -75,8 +75,8 @@
 <text x="634.0" y="509.0" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">MaxPool1d(2)</text>
 <text x="634.0" y="533.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">độ dài ÷ 2</text>
 <text x="54" y="590" font-size="22" font-weight="bold" text-anchor="start" fill="#1f2937">y = MaxPool( ReLU( BN( Conv(x) ) ) )</text>
-<text x="54" y="622" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Conv không có bias vì BatchNorm ngay sau đã có tham số dịch (β).</text>
-<text x="54" y="650" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Tổng: 55.621 tham số, mức chuẩn nhỏ có chủ ý.</text>
+<text x="54" y="620" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Conv không có bias vì BatchNorm ngay sau đã có tham số dịch (β).</text>
+<text x="54" y="646" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Tổng: 55.621 tham số, mức chuẩn nhỏ có chủ ý.</text>
 <text x="760" y="462" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Vùng nhìn của mạng (cùng tỉ lệ)</text>
 <text x="760" y="500" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Cả bản ghi: 10 s</text>
 <rect x="760" y="508" width="466" height="18" rx="2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
@@ -87,4 +87,6 @@
 <text x="760" y="612" font-size="16" font-weight="bold" text-anchor="start" fill="#C2540A">SimpleCNN nhìn 38 mẫu = 0,38 s</text>
 <rect x="760" y="620" width="17.708" height="18" rx="2" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
 <text x="787.708" y="634" font-size="16" font-weight="normal" text-anchor="start" fill="#1f2937"></text>
-<text x="760" y="664" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Ngắn hơn một nhịp tim: mạng chỉ thấy từng đoạn nhỏ.</text></svg>
+<text x="760" y="660" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Ngắn hơn một nhịp tim: mạng chỉ thấy từng đoạn nhỏ.</text>
+<rect x="54" y="676" width="1172" height="38" rx="10" fill="#E5E7EB" stroke="#374151" stroke-width="2"/>
+<text x="72" y="701" font-size="17" fill="#1f2937"><tspan font-weight="bold">Kết quả thật</tspan> (3 seed, test fold 10):  macro-AUC <tspan font-weight="bold">0,9220 ± 0,0007</tspan>  ·  macro-F1 0,741  ·  33 s mỗi lượt (T4)  ·  epoch tốt nhất ≈ 28</text></svg>

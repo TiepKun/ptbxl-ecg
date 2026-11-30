@@ -91,13 +91,15 @@
 <text x="1132.0" y="474.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#4b5563">mean ‖ max</text>
 <text x="1132.0" y="501.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">5 xác suất</text>
 <text x="78.0" y="548" font-size="16" font-weight="normal" text-anchor="start" fill="#4b5563">Khối 1: shortcut = Identity. Khối 2–4: shortcut = Conv 1×1 + BN. s = stride.</text>
-<text x="54" y="590" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Vùng nhìn (cùng tỉ lệ)</text>
-<text x="54" y="619" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">Cả bản ghi</text>
-<rect x="250" y="604" width="950.0" height="18" rx="2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
-<text x="1210.0" y="618" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">10 s</text>
-<text x="54" y="649" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
-<rect x="250" y="634" width="36.1" height="18" rx="2" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
-<text x="296.1" y="648" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">0,38 s</text>
-<text x="54" y="679" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
-<rect x="250" y="664" width="276.45" height="18" rx="2" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
-<text x="536.45" y="678" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">2,9 s (291 mẫu)</text></svg>
+<text x="54" y="582" font-size="20" font-weight="bold" text-anchor="start" fill="#1f2937">Vùng nhìn (cùng tỉ lệ)</text>
+<text x="54" y="607" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">Cả bản ghi</text>
+<rect x="250" y="592" width="950.0" height="18" rx="2" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+<text x="1210.0" y="606" font-size="17" font-weight="normal" text-anchor="start" fill="#1f2937">10 s</text>
+<text x="54" y="633" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">SimpleCNN</text>
+<rect x="250" y="618" width="36.1" height="18" rx="2" fill="#FDEBD3" stroke="#C2540A" stroke-width="2"/>
+<text x="296.1" y="632" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">0,38 s</text>
+<text x="54" y="659" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">ResNet1D</text>
+<rect x="250" y="644" width="276.45" height="18" rx="2" fill="#FBE6E4" stroke="#BC2F31" stroke-width="2"/>
+<text x="536.45" y="658" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2937">2,9 s (291 mẫu)</text>
+<rect x="54" y="676" width="1172" height="38" rx="10" fill="#E5E7EB" stroke="#374151" stroke-width="2"/>
+<text x="72" y="701" font-size="17" fill="#1f2937"><tspan font-weight="bold">Kết quả thật</tspan> (3 seed, test fold 10):  macro-AUC <tspan font-weight="bold">0,9250 ± 0,0005</tspan>  ·  macro-F1 0,741  ·  52 s mỗi lượt (T4)  ·  epoch tốt nhất ≈ 18</text></svg>
