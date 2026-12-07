@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 720 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="overview-resnet1d-title overview-resnet1d-desc" id="overview-resnet1d-root">
+        <title id="overview-resnet1d-title">ResNet1D (494.533 tham số)</title>
+        <desc id="overview-resnet1d-desc">ResNet1D gồm stem, bốn khối residual và PoolHead; khung bên phải mô tả một khối residual.</desc>
+        <defs>
+      <style>#overview-resnet1d-root { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #2d3142; }
+      #overview-resnet1d-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#overview-resnet1d-root .diagram-container { overflow-x: visible; }
+}</style><marker id="overview-resnet1d-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+        <rect width="720" height="576" fill="#f5f5f5"/>
+        <rect x="360" y="16" width="344" height="544" rx="8" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.04"/>
+        <text x="376" y="44" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Bên trong một khối residual</text>
+        <path d="M312,264 H360" fill="none" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,3"/>
+        <path d="M164,72 V100" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M164,156 V184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M164,344 V372" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M164,428 V456" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M496,108 V144" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M496,200 V228" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M496,284 V306" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M496,334 V364" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <path d="M600,86 H624 Q632,86 632,94 V312 Q632,320 624,320 H510" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-resnet1d-arrow)"/>
+        <rect x="16" y="16" width="296" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="16" width="296" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="164" y="40" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Đầu vào ECG</text>
+        <text x="164" y="58" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">12 kênh × 1000 mẫu</text>
+        <rect x="16" y="100" width="296" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="100" width="296" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="164" y="124" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Stem Conv</text>
+        <text x="164" y="142" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">k=15, stride 2 · ra 32 × 500</text>
+        <rect x="16" y="184" width="296" height="160" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="184" width="296" height="160" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="164" y="233" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">4 khối residual</text>
+        <text x="164" y="251" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Khối 1: ra 32 × 500</text>
+        <text x="164" y="269" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Khối 2: ra 64 × 250</text>
+        <text x="164" y="287" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Khối 3: ra 128 × 125</text>
+        <text x="164" y="305" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Khối 4: ra 128 × 63</text>
+        <rect x="16" y="372" width="296" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="372" width="296" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="164" y="396" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">PoolHead</text>
+        <text x="164" y="414" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">mean + max → Linear</text>
+        <rect x="16" y="456" width="296" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="456" width="296" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="164" y="480" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">5 logit (đa nhãn)</text>
+        <text x="164" y="498" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">NORM · MI · STTC · CD · HYP</text>
+        <rect x="392" y="64" width="208" height="44" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="64" width="208" height="44" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="496" y="91" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Đầu vào x</text>
+        <rect x="392" y="144" width="208" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="144" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="496" y="168" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Nhánh chính 1</text>
+        <text x="496" y="186" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Conv1d k=7 → BN → ReLU</text>
+        <rect x="392" y="228" width="208" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="228" width="208" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="496" y="252" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Nhánh chính 2</text>
+        <text x="496" y="270" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Conv1d k=7 → BN</text>
+        <circle cx="496" cy="320" r="14" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="496" y="325" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">+</text>
+        <rect x="392" y="364" width="208" height="44" rx="6" fill="#f5f5f5"/>
+        <rect x="392" y="364" width="208" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="496" y="391" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">ReLU → đầu ra</text>
+        <text x="640" y="207" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">đường tắt</text>
+        <text x="376" y="444" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">• Đầu vào được cộng vào nhánh chính, giúp</text>
+        <text x="386" y="464" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">gradient truyền qua mạng dễ hơn.</text>
+        <text x="376" y="484" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">• Khối 1: đường tắt giữ nguyên x.</text>
+        <text x="376" y="504" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">• Khối 2–4: giảm nửa độ dài (stride 2);</text>
+        <text x="386" y="524" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">đường tắt dùng Conv k=1 + BN để</text>
+        <text x="386" y="544" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">khớp kích thước.</text>
+      </svg>

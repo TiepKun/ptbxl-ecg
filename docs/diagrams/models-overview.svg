@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 720 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="models-overview-title models-overview-desc" id="models-overview-root">
+        <title id="models-overview-title">Tổng quan ba mô hình phân loại ECG</title>
+        <desc id="models-overview-desc">Ba mô hình nhận cùng tín hiệu ECG 12 chuyển đạo, trích đặc trưng theo ba cách và cùng cho ra 5 logit.</desc>
+        <defs>
+      <style>#models-overview-root { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #2d3142; }
+      #models-overview-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#models-overview-root .diagram-container { overflow-x: visible; }
+}</style><marker id="models-overview-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+        <rect width="720" height="600" fill="#f5f5f5"/>
+        <path d="M120,64 V88" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M120,144 V168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M120,496 V528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M360,64 V88" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M360,144 V168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M360,496 V528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,64 V88" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,144 V168" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,496 V528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M120,232 V256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M120,320 V344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M120,408 V432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M360,232 V256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M360,408 V432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,232 V256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,320 V344" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <path d="M600,408 V432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#models-overview-arrow)"/>
+        <rect x="16" y="16" width="688" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="16" width="688" height="48" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="360" y="36" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Tín hiệu ECG đã chuẩn hóa</text>
+        <text x="360" y="54" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">12 chuyển đạo × 1000 mẫu</text>
+        <rect x="16" y="88" width="208" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="88" width="208" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="120" y="112" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">SimpleCNN</text>
+        <text x="120" y="130" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">55.621 tham số</text>
+        <rect x="16" y="432" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="432" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="460" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">PoolHead</text>
+        <text x="120" y="478" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">mean + max → Linear</text>
+        <rect x="256" y="88" width="208" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="256" y="88" width="208" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="360" y="112" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">ResNet1D</text>
+        <text x="360" y="130" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">494.533 tham số</text>
+        <rect x="256" y="432" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="256" y="432" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="460" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">PoolHead</text>
+        <text x="360" y="478" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">mean + max → Linear</text>
+        <rect x="496" y="88" width="208" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="496" y="88" width="208" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="600" y="112" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">CNN + Attention</text>
+        <text x="600" y="130" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">523.269 tham số</text>
+        <rect x="496" y="432" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="496" y="432" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="600" y="460" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">PoolHead</text>
+        <text x="600" y="478" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">mean + max → Linear</text>
+        <rect x="16" y="168" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="168" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="196" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 1</text>
+        <text x="120" y="214" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">kernel 7 · ra 32 × 500</text>
+        <rect x="16" y="256" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="256" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="284" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 2</text>
+        <text x="120" y="302" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">kernel 5 · ra 64 × 250</text>
+        <rect x="16" y="344" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="344" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="372" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 3</text>
+        <text x="120" y="390" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">kernel 5 · ra 128 × 125</text>
+        <rect x="256" y="168" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="256" y="168" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="196" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Stem Conv</text>
+        <text x="360" y="214" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">kernel 15 · ra 32 × 500</text>
+        <rect x="256" y="256" width="208" height="152" rx="6" fill="#f5f5f5"/>
+        <rect x="256" y="256" width="208" height="152" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="360" y="310" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">4 khối residual</text>
+        <text x="360" y="328" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">32 → 64 → 128 → 128 kênh</text>
+        <text x="360" y="346" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">có đường tắt (skip)</text>
+        <text x="360" y="364" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">ra 128 × 63</text>
+        <rect x="496" y="168" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="496" y="168" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="600" y="196" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Conv stem (2 lớp)</text>
+        <text x="600" y="214" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">ra 128 × 250</text>
+        <rect x="496" y="256" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="496" y="256" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="600" y="284" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Positional embedding</text>
+        <text x="600" y="302" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">250 token × 128 chiều</text>
+        <rect x="496" y="344" width="208" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="496" y="344" width="208" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="600" y="372" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Transformer encoder</text>
+        <text x="600" y="390" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">2 lớp · 4 head</text>
+        <rect x="16" y="528" width="688" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="16" y="528" width="688" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="360" y="552" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">5 logit (đa nhãn)</text>
+        <text x="360" y="570" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">NORM · MI · STTC · CD · HYP</text>
+      </svg>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 720 572" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="overview-simplecnn-title overview-simplecnn-desc" id="overview-simplecnn-root">
+        <title id="overview-simplecnn-title">SimpleCNN (55.621 tham số)</title>
+        <desc id="overview-simplecnn-desc">SimpleCNN gồm ba khối tích chập 1 chiều và PoolHead cho ra 5 logit.</desc>
+        <defs>
+      <style>#overview-simplecnn-root { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #2d3142; }
+      #overview-simplecnn-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#overview-simplecnn-root .diagram-container { overflow-x: visible; }
+}</style><marker id="overview-simplecnn-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+        <rect width="720" height="572" fill="#f5f5f5"/>
+        <path d="M360,72 V100" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-simplecnn-arrow)"/>
+        <path d="M360,172 V200" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-simplecnn-arrow)"/>
+        <path d="M360,272 V300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-simplecnn-arrow)"/>
+        <path d="M360,372 V400" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-simplecnn-arrow)"/>
+        <path d="M360,472 V500" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#overview-simplecnn-arrow)"/>
+        <rect x="180" y="16" width="360" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="16" width="360" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="360" y="40" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Đầu vào ECG</text>
+        <text x="360" y="58" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">12 kênh × 1000 mẫu</text>
+        <rect x="180" y="100" width="360" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="100" width="360" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="123" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 1</text>
+        <text x="360" y="141" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Conv1d k=7 → BN → ReLU → MaxPool 2</text>
+        <text x="360" y="159" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">ra 32 × 500</text>
+        <rect x="180" y="200" width="360" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="200" width="360" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="223" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 2</text>
+        <text x="360" y="241" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Conv1d k=5 → BN → ReLU → MaxPool 2</text>
+        <text x="360" y="259" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">ra 64 × 250</text>
+        <rect x="180" y="300" width="360" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="300" width="360" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="323" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Khối Conv 3</text>
+        <text x="360" y="341" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Conv1d k=5 → BN → ReLU → MaxPool 2</text>
+        <text x="360" y="359" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">ra 128 × 125</text>
+        <rect x="180" y="400" width="360" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="400" width="360" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="360" y="423" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">PoolHead</text>
+        <text x="360" y="441" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">mean + max theo thời gian</text>
+        <text x="360" y="459" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">Dropout → Linear 256 → 5</text>
+        <rect x="180" y="500" width="360" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="180" y="500" width="360" height="56" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="360" y="524" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">5 logit (đa nhãn)</text>
+        <text x="360" y="542" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">NORM · MI · STTC · CD · HYP</text>
+      </svg>

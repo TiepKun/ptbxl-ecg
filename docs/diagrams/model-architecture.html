@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiến trúc ResNet1D phân loại ECG PTB-XL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; color: #2d3142; padding: 3rem 2rem; display: flex; justify-content: center; }
+    .frame { max-width: 720px; width: 100%; }
+    .eyebrow { font-family: 'Geist Mono', Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Noto Serif', serif; font-size: 1.75rem; font-weight: 400; line-height: 1.25; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 720px; display: block; }
+    @media print { body { padding: 0; } .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · ptbxl-ecg</p>
+    <h1>Kiến trúc ResNet1D phân loại ECG PTB-XL</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 720 928" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="model-architecture-title model-architecture-desc">
+        <title id="model-architecture-title">Kiến trúc ResNet1D phân loại ECG PTB-XL</title>
+        <desc id="model-architecture-desc">Tín hiệu ECG (B, 12, 1000) đi qua stem, bốn BasicBlock1D và PoolHead để cho ra 5 logit; kèm chi tiết khối residual và PoolHead.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker></defs>
+        <rect width="720" height="928" fill="#f5f5f5"/>
+        <rect x="16" y="216" width="336" height="552" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+        <text x="28" y="236" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">ResNet1D · 494.533 tham số</text>
+        <path d="M184,124 V148" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,196 V248" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,312 V336" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,400 V424" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,488 V512" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,576 V600" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,664 V688" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M184,752 V792" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M468,96 V128" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M468,196 V220" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M468,288 V312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M468,344 V368" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M560,72 H632 Q640,72 640,80 V172" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M640,240 V320 Q640,328 632,328 H484" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M504,572 V580 Q504,588 496,588 H458 Q450,588 450,596 V604" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M568,572 V580 Q568,588 576,588 H614 Q622,588 622,596 V604" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M450,656 V668 Q450,676 458,676 H496 Q504,676 504,684 V696" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M622,656 V668 Q622,676 614,676 H576 Q568,676 568,684 V696" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M536,748 V788" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="28" y="48" width="312" height="76" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="48" width="312" height="76" rx="6" fill="rgba(45,49,66,0.02)" stroke="#5a6580" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="184" y="75" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Tiền xử lý (ngoài mạng)</text>
+        <text x="184" y="91" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">NaN → 0 · chọn chuyển đạo · z-score (train)</text>
+        <text x="184" y="107" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Chỉ khi train: co giãn, nhiễu, dịch</text>
+        <rect x="28" y="148" width="312" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="148" width="312" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="184" y="169" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Đầu vào x</text>
+        <text x="184" y="185" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 12, 1000)</text>
+        <rect x="28" y="248" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="248" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="269" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">stem</text>
+        <text x="184" y="285" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">Conv1d 12→32, k=15, s=2 · BN · ReLU</text>
+        <text x="184" y="301" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 32, 500) · 5.824 tham số</text>
+        <rect x="28" y="336" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="336" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="357" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">body[0] · BasicBlock1D</text>
+        <text x="184" y="373" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">32→32, s=1 · tắt: Identity</text>
+        <text x="184" y="389" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 32, 500) · 14.464 tham số</text>
+        <rect x="28" y="424" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="424" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="445" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">body[1] · BasicBlock1D</text>
+        <text x="184" y="461" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">32→64, s=2 · tắt: Conv k=1</text>
+        <text x="184" y="477" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 64, 250) · 45.440 tham số</text>
+        <rect x="28" y="512" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="512" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="533" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">body[2] · BasicBlock1D</text>
+        <text x="184" y="549" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">64→128, s=2 · tắt: Conv k=1</text>
+        <text x="184" y="565" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 128, 125) · 180.992 tham số</text>
+        <rect x="28" y="600" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="600" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="621" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">body[3] · BasicBlock1D</text>
+        <text x="184" y="637" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">128→128, s=2 · tắt: Conv k=1</text>
+        <text x="184" y="653" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 128, 63) · 246.528 tham số</text>
+        <rect x="28" y="688" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="688" width="312" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="184" y="709" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">head · PoolHead</text>
+        <text x="184" y="725" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">mean + max → Linear 256→5</text>
+        <text x="184" y="741" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 5) · 1.285 tham số</text>
+        <rect x="28" y="792" width="312" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="28" y="792" width="312" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="184" y="813" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Đầu ra: logit (B, 5)</text>
+        <text x="184" y="829" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">NORM · MI · STTC · CD · HYP</text>
+        <text x="184" y="845" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">sigmoid được gọi ngoài model</text>
+        <rect x="376" y="48" width="184" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="376" y="48" width="184" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="468" y="69" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">x</text>
+        <text x="468" y="85" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, cin, T)</text>
+        <rect x="376" y="128" width="184" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="376" y="128" width="184" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="468" y="151" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">conv1 · bn1 · ReLU</text>
+        <text x="468" y="167" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">Conv1d cin→cout</text>
+        <text x="468" y="183" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">k=7, s, p=3</text>
+        <rect x="376" y="220" width="184" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="376" y="220" width="184" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="468" y="243" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">conv2 · bn2</text>
+        <text x="468" y="259" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">Conv1d cout→cout</text>
+        <text x="468" y="275" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">k=7, s=1, p=3</text>
+        <rect x="576" y="172" width="128" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="576" y="172" width="128" height="68" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="640" y="195" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">shortcut</text>
+        <text x="640" y="211" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Identity hoặc</text>
+        <text x="640" y="227" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">Conv k=1,s · BN</text>
+        <rect x="376" y="368" width="184" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="376" y="368" width="184" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="468" y="389" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">ReLU</text>
+        <text x="468" y="405" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, cout, T′)</text>
+        <circle cx="468" cy="328" r="16" fill="#ffffff" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="468" y="333" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">+</text>
+        <rect x="436" y="524" width="200" height="48" rx="6" fill="#f5f5f5"/>
+        <rect x="436" y="524" width="200" height="48" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="536" y="545" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">h</text>
+        <text x="536" y="561" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 128, 63)</text>
+        <rect x="376" y="604" width="148" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="376" y="604" width="148" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="450" y="627" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">mean(dim=-1)</text>
+        <text x="450" y="643" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 128)</text>
+        <rect x="548" y="604" width="148" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="548" y="604" width="148" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="622" y="627" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">amax(dim=-1)</text>
+        <text x="622" y="643" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 128)</text>
+        <rect x="436" y="696" width="200" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="436" y="696" width="200" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="536" y="719" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">cat(dim=1)</text>
+        <text x="536" y="735" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">(B, 256)</text>
+        <rect x="436" y="788" width="200" height="68" rx="6" fill="#f5f5f5"/>
+        <rect x="436" y="788" width="200" height="68" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="536" y="811" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Dropout → Linear</text>
+        <text x="536" y="827" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">p=0.2 · 256→5</text>
+        <text x="536" y="843" fill="#5a6580" font-family="'Geist Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="middle">logit (B, 5)</text>
+        <text x="16" y="28" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">A. Luồng tổng quan</text>
+        <text x="376" y="28" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">B. Bên trong BasicBlock1D</text>
+        <text x="376" y="508" fill="#2d3142" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">C. Bên trong PoolHead</text>
+        <text x="376" y="444" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">T′ = T khi s=1; T′ = ⌈T/2⌉ khi s=2</text>
+        <text x="376" y="462" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Identity khi s=1 và cin=cout (body[0])</text>
+        <line x1="16" y1="880" x2="704" y2="880" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <rect x="16" y="896" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142"/>
+        <text x="40" y="906" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Phép toán trong mạng</text>
+        <rect x="184" y="896" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580"/>
+        <text x="208" y="906" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Tensor vào / ra</text>
+        <rect x="320" y="896" width="16" height="12" rx="2" fill="rgba(45,49,66,0.02)" stroke="#5a6580" stroke-dasharray="4,3"/>
+        <text x="344" y="906" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Ngoài mạng</text>
+        <rect x="436" y="896" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+        <text x="460" y="906" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Nhánh tắt (residual)</text>
+        <text x="704" y="906" fill="#5a6580" font-family="'Geist', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="end">(B, C, T) = batch, kênh, mẫu</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
